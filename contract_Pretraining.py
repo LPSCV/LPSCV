@@ -251,10 +251,7 @@ class BertForMLM(pl.LightningModule):
         return optimizer
 
     def optimizer_step(self, epoch, batch_idx, optimizer, optimizer_closure):
-        # 梯度裁剪
         torch.nn.utils.clip_grad_norm_(self.parameters(), 5.0)
-
-        # 学习率warmup
         if self.trainer.global_step < 100000:
             lr_scale = min(1.0, float(self.trainer.global_step + 1) / 100000)
             for pg in optimizer.param_groups:

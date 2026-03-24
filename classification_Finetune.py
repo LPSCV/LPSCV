@@ -631,7 +631,7 @@ class longBertForClassification(pl.LightningModule):
 
 
 if __name__ == '__main__':
-    argparser = ArgumentParser()  # 定义一个获取命令行参数类的实例，可以根据实际情况增加
+    argparser = ArgumentParser()
     argparser.add_argument('--attention_window', type=int, help='512', default=512)
     argparser.add_argument('--max_pos', type=int, help='4096', default=4096)
     argparser.add_argument('--train_batch_size', type=int, help='2', default=2)
